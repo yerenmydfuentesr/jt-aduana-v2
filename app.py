@@ -149,7 +149,7 @@ def verificar_y_tomar_estacion(doc, estacion_obj, id_inst):
         init_rows = [["ESTACION", "ID_INSTANCIA", "HOST_PC", "ULTIMO_LATIDO"]]
         for e in ESTACIONES_DISPONIBLES:
             init_rows.append([e, "", "", ""])
-        ws_ses.update("A1", init_rows)
+       ws_ses.update(values=init_rows, range_name="A1")
 
     filas = ws_ses.get_all_values()
     st.session_state.sesiones_info = filas[1:] if len(filas) > 1 else list()
@@ -174,10 +174,10 @@ def verificar_y_tomar_estacion(doc, estacion_obj, id_inst):
     if fila_idx is None:
         fila_idx = len(filas) + 1
 
-    ws_ses.update(
-        f"A{fila_idx}:D{fila_idx}",
-        [[estacion_obj, id_inst, "Navegador Web", ahora.strftime("%Y-%m-%d %H:%M:%S")]]
-    )
+   ws_ses.update(
+    values=[[estacion_obj, id_inst, "Navegador Web", ahora.strftime("%Y-%m-%d %H:%M:%S")]],
+    range_name=f"A{fila_idx}:D{fila_idx}"
+)
     return True, ""
 
 def liberar_estacion(doc, estacion_obj, id_inst):
@@ -187,7 +187,7 @@ def liberar_estacion(doc, estacion_obj, id_inst):
         for idx, f in enumerate(filas[1:], start=2):
             if len(f) > 0 and f[0].strip().upper() == estacion_obj.upper():
                 if len(f) > 1 and f[1].strip() == id_inst:
-                    ws_ses.update(f"B{idx}:D{idx}", [["", "", ""]])
+                    ws_ses.update(values=[["", "", ""]], range_name=f"B{idx}:D{idx}")
                 break
     except Exception:
         pass
@@ -214,7 +214,7 @@ def cargar_datos_maestros(sheet_id, nombre_hoja, estacion_actual):
             enc_up.append(col)
             act = True
     if act:
-        ws.update("A1", [encabezados])
+        ws.update(values=[encabezados], range_name="A1")
 
     idx_guias, idx_cajas = dict(), dict()
     todas_maestro = list()
@@ -328,7 +328,7 @@ def guardar_en_google_sheets(sheet_id, nombre_hoja, hist_sheet_id, lote_items, e
 
             filas_existentes = ws_dia.get_all_values()
             if not filas_existentes:
-                ws_dia.update("A1", [enc_hist])
+                ws_dia.update(values=[enc_hist], range_name="A1")
                 filas_existentes = [enc_hist]
 
             mapa_filas_hist = dict()
