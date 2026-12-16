@@ -149,7 +149,7 @@ def verificar_y_tomar_estacion(doc, estacion_obj, id_inst):
         init_rows = [["ESTACION", "ID_INSTANCIA", "HOST_PC", "ULTIMO_LATIDO"]]
         for e in ESTACIONES_DISPONIBLES:
             init_rows.append([e, "", "", ""])
-       ws_ses.update(values=init_rows, range_name="A1")
+        ws_ses.update(values=init_rows, range_name="A1")
 
     filas = ws_ses.get_all_values()
     st.session_state.sesiones_info = filas[1:] if len(filas) > 1 else list()
@@ -174,10 +174,10 @@ def verificar_y_tomar_estacion(doc, estacion_obj, id_inst):
     if fila_idx is None:
         fila_idx = len(filas) + 1
 
-   ws_ses.update(
-    values=[[estacion_obj, id_inst, "Navegador Web", ahora.strftime("%Y-%m-%d %H:%M:%S")]],
-    range_name=f"A{fila_idx}:D{fila_idx}"
-)
+    ws_ses.update(
+        values=[[estacion_obj, id_inst, "Navegador Web", ahora.strftime("%Y-%m-%d %H:%M:%S")]],
+        range_name=f"A{fila_idx}:D{fila_idx}"
+    )
     return True, ""
 
 def liberar_estacion(doc, estacion_obj, id_inst):
@@ -324,7 +324,7 @@ def guardar_en_google_sheets(sheet_id, nombre_hoja, hist_sheet_id, lote_items, e
                 ws_dia = doc_hist.worksheet(fecha_hoy)
             except gspread.WorksheetNotFound:
                 ws_dia = doc_hist.add_worksheet(title=fecha_hoy, rows=2000, cols=14)
-                ws_dia.update("A1", [enc_hist])
+                ws_dia.update(values=[enc_hist], range_name="A1")
 
             filas_existentes = ws_dia.get_all_values()
             if not filas_existentes:
@@ -940,3 +940,4 @@ with tab_supervisor:
                 <div style="font-size:13px; color:#A3A3A3;">Canal Rojo: <b style="color:#E50914;">{rojos_est}</b></div>
             </div>
             """, unsafe_allow_html=True)
+
